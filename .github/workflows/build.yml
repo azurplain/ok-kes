@@ -95,4 +95,5 @@ jobs:
             - 修复更换「刷存档主战员」或队伍后误把装备塞给其他主战员（如米卡）的问题：任务重置与进入信息统计页前自动清除内存及磁盘上的旧 `target_member*.png` 头像特征，未刷新当前局头像前禁止复用旧特征；并将 `_find_target_member_index` 与 `_scroll_to_target_member_for_card_removal` 匹配阈值提高至 `0.55`，`_prioritize_target_member_click` 匹配阈值调整为 `0.50`
             - 修复全局 4 处 `find_target_card`（`target` 标记）覆盖配置优先级问题：`handle_card_reward`、`handle_copy_card_choice`、`handle_view_original`、`handle_memory_card_select` 均改为先核对对应配置优先级（`刷初始卡牌`/`卡牌奖励优先级`/`复制卡牌列表`/`闪光优先级`/`指定记忆卡牌`），仅命中配置或配置留空/未命中时才考虑 `target` 标记
             - 修复卡牌奖励/复制页面重复点击导致取消选中的死循环：`handle_card_reward`、`handle_copy_card_choice` 与 `handle_stuck_log` 兜底前优先检测底部「确认」按钮是否已激活（非灰色），已激活时直接点击确认而非重复点击卡牌
+            - 优化「复制卡牌列表」多卡配额控制：仅填 1 张时本局所有复制事件均复制该卡；填入 2 张及以上时每一项计为 1 次复制配额（不限先后顺序），确认复制后扣减配额，配额用尽的卡牌不再重复复制
           files: pyappify_dist/*
