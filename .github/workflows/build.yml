@@ -96,4 +96,5 @@ jobs:
             - 修复全局 4 处 `find_target_card`（`target` 标记）覆盖配置优先级问题：`handle_card_reward`、`handle_copy_card_choice`、`handle_view_original`、`handle_memory_card_select` 均改为先核对对应配置优先级（`刷初始卡牌`/`卡牌奖励优先级`/`复制卡牌列表`/`闪光优先级`/`指定记忆卡牌`），仅命中配置或配置留空/未命中时才考虑 `target` 标记
             - 修复卡牌奖励/复制页面重复点击导致取消选中的死循环：`handle_card_reward`、`handle_copy_card_choice` 与 `handle_stuck_log` 兜底前优先检测底部「确认」按钮是否已激活（非灰色），已激活时直接点击确认而非重复点击卡牌
             - 优化「复制卡牌列表」多卡配额控制：仅填 1 张时本局所有复制事件均复制该卡；填入 2 张及以上时每一项计为 1 次复制配额（不限先后顺序），确认复制后扣减配额，配额用尽的卡牌不再重复复制
+            - 修复「指定装备」第 1 层检查点（`结算`节点）因 `reach_final_boss` 误触发导致 `pass_final_boss_count` 提前自增从而漏判重开的问题：改用独立的 `first_checkpoint_checked` 标记控制首层检查点校验；路线选择页未识别到普通节点时增加 0.5 秒复检防动画误判 Boss，检测到普通节点时自动清除残留 `reach_final_boss` 标记；`reset_layer_status` 同步保留 `first_checkpoint_checked` 与 `copied_card_counts`
           files: pyappify_dist/*
