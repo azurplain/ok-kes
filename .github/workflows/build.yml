@@ -103,4 +103,5 @@ jobs:
             - 优化配置项详细描述 UI 展示：通过 `ok_tasks/ui_patch.py` 运行时幂等补丁将配置行下方占用高度的 `contentLabel` 改为标题右侧详情图标（`FluentIcon.INFO`），鼠标悬停时以自动折行的悬浮气泡展示完整描述
             - 增强卡厄思模式中途启动/重启接续能力：在信息统计页同步目标主战员 3 个槽位已穿戴装备的名称与品质（不再仅同步刻印）；新增单局运行时状态快照 `configs/chaos_run_state.json` 持久化（2 小时内同主战员自动恢复层数、检查点、章鱼标记、配额与冥想状态，进入新局首页或与实际空装备冲突时自动丢弃重置）
             - 改进「指定记忆卡牌」未命中退档流程：在记忆卡牌选择界面刷完所有次数仍未命中目标记忆卡时，直接随机选卡进入「卡牌奖励」界面后立即点击右上角菜单退出重进并强制删档（调整 `handle_pending_memory_escape` 优先级高于 `handle_card_assign` 并置 `_force_delete_archive_no_engraving = True`）
+            - 改造创伤中心/治疗中心逻辑并移除「优先使用金币治疗」开关：在 `handle_expedition_result` 与 `handle_data_collected` 记录 `expedition_succeeded`、`force_delete_storage_data`、`target_archive_deleted` 并延后至回到首页开新局时才清空；`handle_trauma_center` 仅在完整刷完的优质档且为 `刷存档主战员`（或优质档战员名 OCR 漏字兜底）且有旅行券时点击「咨询」，其余废档与队友一律点击「消除记忆」省券
           files: pyappify_dist/*
