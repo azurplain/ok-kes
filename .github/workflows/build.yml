@@ -110,4 +110,5 @@ jobs:
             - 修复连续刷新法典/再次观测超过 10 秒被 `handle_stuck_log` 误判卡死关闭页面的问题：在 `handle_discovery_select`、`handle_season_chaos_initial_page` 与 `handle_zero_system_initial_page` 主动操作时同步重置 `task._last_change_time`
             - 优化法典词条区域上滑稳定性：抽出通用 `_scroll_affix_region`（ADB 端 `start_y=0.73 -> end_y=0.45, duration=1, settle_time=1` 慢速带停顿上滑，PC 端使用 `scroll_relative(..., -5)` 滚轮滚动，并输出滑动坐标与文本变化日志），并在 `handle_zero_system_initial_page` 与 `handle_discovery_select` 中先检查首屏再按需滚动到底部，避免模拟器滑不动或重复无效滑动
             - 将 `_match_blacklisted_affix` 统一改为顺序子序列匹配 `is_subsequence(kw, text)`（与「拉黑命运 / 拉黑任务」保持一致），支持「精英精英」等跨字符顺序关键词命中「【精英3】新增6個精英區域」
+            - 优化战斗员界面装备同步速度：在 `_sync_target_member_engraving_from_archive` 新增 `_is_archive_slot_empty` 空槽前置检测，空槽直接清空状态并跳过点击与弹窗等待（省去约 9 秒无效等待）
           files: pyappify_dist/*
