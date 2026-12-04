@@ -114,4 +114,5 @@ jobs:
             - 支持同卡多闪光配额控制与冥想保护（`utils.py`）：在 `闪光优先级` 为同一卡名配置 2 条及以上条目时自动启用按条目配额计数（`flash_picked_counts` 持久化并支持在 `select_card` 浏览牌库时按 `max(已记录, 牌库实际命中张数)` 校准，只配 1 条的卡牌维持不限次数）；冥想/灵光界面仍排除已命中的单卡，但当该卡尚有未完成配额时不提前关闭冥想状态
             - 优化 `ok-script.log` 日志去重（`ok/task/task.py`、`utils.py`、`utils_chaos.py`）：`info_set` 仅在值变化时打印日志、移除主循环空 `task.log_info("")` 调用，并将战斗中的高频生命值与自动战斗按钮白色占比轮询改为仅在数值/状态变化或 debug 级别记录
             - 优化移除卡牌逻辑并移除「优先移除基础牌」配置项（`ChaosMode.py`、`SortieMode.py`、`utils.py`）：区分商店金币删卡与事件白嫖删卡——商店仅删「移除卡牌列表」与咒术卡牌，列表为空或扫描未命中时持久化 `remove_list_exhausted=True` 并点击「跳过/取消」不花金币；事件白嫖删卡在列表删完后才兜底删除非目标主战员基础牌（通过 `target_member_in_select_card` 严格排除目标主战员所在行），无非目标基础牌时优先跳过/取消
+            - 微调 `_is_archive_slot_empty`（`utils_chaos.py`）：检测区域向内收缩避开外框与上方文字线，取消单像素 `max_pixel < 115` 限制，改为均值亮度 `< 42.0` 且色彩通道极差 `< 12.0` 判定，并在非空分支记录 `mean/channel_diff` 日志
           files: pyappify_dist/*
