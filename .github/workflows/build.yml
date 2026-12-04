@@ -112,4 +112,5 @@ jobs:
             - 将 `_match_blacklisted_affix` 统一改为顺序子序列匹配 `is_subsequence(kw, text)`（与「拉黑命运 / 拉黑任务」保持一致），支持「精英精英」等跨字符顺序关键词命中「【精英3】新增6個精英區域」
             - 优化战斗员界面装备同步速度：在 `_sync_target_member_engraving_from_archive` 新增 `_is_archive_slot_empty` 空槽前置检测，空槽直接清空状态并跳过点击与弹窗等待（省去约 9 秒无效等待）
             - 支持同卡多闪光配额控制与冥想保护（`utils.py`）：在 `闪光优先级` 为同一卡名配置 2 条及以上条目时自动启用按条目配额计数（`flash_picked_counts` 持久化并支持在 `select_card` 浏览牌库时按 `max(已记录, 牌库实际命中张数)` 校准，只配 1 条的卡牌维持不限次数）；冥想/灵光界面仍排除已命中的单卡，但当该卡尚有未完成配额时不提前关闭冥想状态
+            - 优化 `ok-script.log` 日志去重（`ok/task/task.py`、`utils.py`、`utils_chaos.py`）：`info_set` 仅在值变化时打印日志、移除主循环空 `task.log_info("")` 调用，并将战斗中的高频生命值与自动战斗按钮白色占比轮询改为仅在数值/状态变化或 debug 级别记录
           files: pyappify_dist/*
