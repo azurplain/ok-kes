@@ -108,4 +108,5 @@ jobs:
             - 优化卡牌/装备/关键词文本匹配容错并补充单元测试（`tests/TestTextMatching.py`）：通过 `_normalize_match_text` 在日繁转简基础上统一忽略空白字符与英文字母大小写，覆盖 `is_subsequence`、`select_card`、`_matching_meditation_card_names`、`handle_copy_card_choice`、`handle_card_reward`、`handle_card_assign`、`handle_view_original`、`_match_equipment_name` 与 `_match_engraving_text`（解决 `承诺VOW`→`承诺VOw`/`承诺VoW` 及 `Call & Response` 大小写/空格漏匹配问题）
             - 新增「拉黑卡厄思词条」功能（`ChaosMode.py`、`utils_chaos.py`）：在赛季卡厄思、零号系统主界面、合成法典及「获得法典（三选一）」页面自动上滑并全框识别橙字词条，优先满足 `pt` 保存上限，其次自动刷新/重合成避开黑名单词条（排除神卡厄思，卡厄思合成不可用时自动回退一般合成，货币耗尽或通关后新地图三选一自动兜底衔接）
             - 修复连续刷新法典/再次观测超过 10 秒被 `handle_stuck_log` 误判卡死关闭页面的问题：在 `handle_discovery_select`、`handle_season_chaos_initial_page` 与 `handle_zero_system_initial_page` 主动操作时同步重置 `task._last_change_time`
+            - 优化法典词条区域上滑稳定性：抽出通用 `_scroll_affix_region`（ADB 端 `duration=0.9, settle_time=0.6` 慢速带停顿上滑，PC 端使用 `scroll_relative(..., -5)` 滚轮滚动），并在 `handle_zero_system_initial_page` 与 `handle_discovery_select` 中先检查首屏再按需滚动到底部，避免模拟器滑不动或重复无效滑动
           files: pyappify_dist/*
