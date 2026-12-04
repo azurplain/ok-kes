@@ -118,4 +118,5 @@ jobs:
             - 修复「移除2张」等选卡事件中已选中卡牌被反选死循环的问题（`utils.py`）：将 `_mark_selected_card_by_gold_border` 默认阈值从 `0.25` 调整为 `0.20` 并新增上边框 `上 >= 0.08` 保护（隔离仅左右略带黄边的未选中卡牌），同时在 `select_card` 向下翻页后同步调用 `sync_visible_selected` 纳入跨页已选中卡牌计数
             - 修复事件任务选择未展开装备同义词的问题（`utils.py`）：在 `handle_event_task` 匹配 `priority` 时通过 `_equipment_name_variants` 展开同义装备名（如配置「深绿黑夜」可正常命中事件「获得装备[翠绿之夜]」）
             - 加固 `select_card` 边缘截断卡名匹配与闪光排除对称性（`utils.py`）：新增 `_card_name_matches_config`（支持简称命中全称，卡名截断漏字时要求长度 `>=2` 且最多缺 1 字，严禁单字「聚」误匹配「聚光灯」），并同步用于 `click_priority_cards` 与 `filter_flash_priority_cards`（卡名缺 1 字但描述词条完整时同样正确排除）
+            - 为 `select_card` 闪光/灵光选卡接入牌库图钉（`target`）优先逻辑（`utils.py`）：新增 `_mark_target_cards_in_deck` 在牌库区域识别并绑定最近卡牌的图钉标记（兼容多尺度匹配），在 `filter_flash_priority_cards` 过滤后优先按配置顺序选择带图钉的候选卡牌
           files: pyappify_dist/*
