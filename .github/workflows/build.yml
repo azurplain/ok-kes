@@ -106,4 +106,5 @@ jobs:
             - 改造创伤中心/治疗中心逻辑并移除「优先使用金币治疗」开关：在 `handle_expedition_result` 与 `handle_data_collected` 记录 `expedition_succeeded`、`force_delete_storage_data`、`target_archive_deleted` 并延后至回到首页开新局时才清空；`handle_trauma_center` 仅在完整刷完的优质档且为 `刷存档主战员`（或优质档战员名 OCR 漏字兜底）且有旅行券时点击「咨询」，其余废档与队友一律点击「消除记忆」省券
             - 修复强制删档标记在「存储数据收集完成」页被提前清零导致高 TB 废档未删除的连环 Bug：移除 `handle_data_collected` 内部对 `_force_delete_archive_no_engraving` 的清零逻辑（统一交由开新局时清空），并在 `handle_event_task` 中屏蔽「存储数据收集完成 / 存储数据详情」页面，防止误点 `event4` 打开详情页
             - 优化卡牌/装备/关键词文本匹配容错并补充单元测试（`tests/TestTextMatching.py`）：通过 `_normalize_match_text` 在日繁转简基础上统一忽略空白字符与英文字母大小写，覆盖 `is_subsequence`、`select_card`、`_matching_meditation_card_names`、`handle_copy_card_choice`、`handle_card_reward`、`handle_card_assign`、`handle_view_original`、`_match_equipment_name` 与 `_match_engraving_text`（解决 `承诺VOW`→`承诺VOw`/`承诺VoW` 及 `Call & Response` 大小写/空格漏匹配问题）
+            - 新增「拉黑卡厄思词条」功能（`ChaosMode.py`、`utils_chaos.py`）：在赛季卡厄思、零号系统主界面、合成法典及「获得法典（三选一）」页面自动上滑并识别橙字词条，优先满足 `pt` 保存上限，其次自动刷新/重合成避开黑名单词条（排除神卡厄思，卡厄思合成不可用时自动回退一般合成，货币耗尽或通关后新地图三选一自动兜底衔接）
           files: pyappify_dist/*
