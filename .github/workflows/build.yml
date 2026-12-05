@@ -120,4 +120,5 @@ jobs:
             - 加固 `select_card` 边缘截断卡名匹配与闪光排除对称性（`utils.py`）：新增 `_card_name_matches_config`（支持简称命中全称，卡名截断漏字时要求长度 `>=2` 且最多缺 1 字，严禁单字「聚」误匹配「聚光灯」），并同步用于 `click_priority_cards` 与 `filter_flash_priority_cards`（卡名缺 1 字但描述词条完整时同样正确排除）
             - 为 `select_card` 闪光/灵光选卡接入牌库图钉（`target`）优先逻辑（`utils.py`）：新增 `_mark_target_cards_in_deck` 在牌库区域识别并绑定最近卡牌的图钉标记（兼容多尺度匹配），在 `filter_flash_priority_cards` 过滤后优先按配置顺序选择带图钉的候选卡牌
             - 完善 `ChaosMode.py` 各配置项悬浮详情说明（补全 `闪光优先级` 多闪配额、`闪光卡牌列表` 图钉优先、`移除卡牌列表` 商店/事件区分、`装备1~3号位优先级` 同义词互通及 `治疗崩溃` 省券逻辑说明）
+            - 日常日志与稳定性细节优化（`utils_chaos.py`、`utils.py`）：赛季卡厄思与零号系统进本前未命中黑名单时同步打印完整词条摘要；`handle_equipment` 未识别到目标主战员头像时先等待 0.5 秒刷新帧重试 1 次再走兜底；`handle_event_task` 点击选项/奖励图标后重置卡住计时器，且 `handle_route_selection` 小地图识别 0 节点待二次确认时不再误报路线规划失败
           files: pyappify_dist/*
